@@ -32,6 +32,17 @@
   }, { passive: true });
   updateProgress();
 
+  // --- NAV: hides on scroll down, shows on scroll up (same as the homepage) ---
+  var navHeader = document.getElementById('nav-header');
+  if (navHeader) {
+    var lastY = window.scrollY;
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      navHeader.classList.toggle('hide', y > 160 && y > lastY);
+      lastY = y;
+    }, { passive: true });
+  }
+
   if (reduceMotion) return;
 
   // --- HERO HEADLINE: WORD-BY-WORD REVEAL ---
